@@ -15,7 +15,19 @@ from services.ai_service import explain_failures
 from store import set_run, update_run, get_run, list_runs
 
 app = FastAPI(title="TestPilot AI API", version="1.0.0", description="Website quality testing API")
-origins = [item.strip() for item in os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if item.strip()]
+
+origins = [
+    item.strip()
+    for item in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,"
+        "http://127.0.0.1:5173,"
+        "https://testpilotaiv2-frontend.vercel.app,"
+        "https://testpilotaiv2-frontend-e3gc2n48i-manishlalwani123s-projects.vercel.app"
+    ).split(",")
+    if item.strip()
+]
+
 app.add_middleware(CORSMiddleware, allow_origins=origins,
                    allow_credentials=False, allow_methods=["GET", "POST"], allow_headers=["*"])
 
