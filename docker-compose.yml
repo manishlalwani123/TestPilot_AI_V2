@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - CORS_ORIGINS=http://localhost:5173,http://localhost:3000,http://localhost
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - ALLOW_PRIVATE_TARGETS=false
+    volumes:
+      - ./backend/reports:/app/reports
+      - ./backend/screenshots:/app/screenshots
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
